@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$nombre · Taller TLA+</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:36px 20px;max-width:1000px;background:#f8f8f8;color:#111e38;font:17px/1.52 system-ui,sans-serif}
+nav,.metrics{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav{justify-content:space-between}
+h1,h2{line-height:1.2;letter-spacing:-.03em}
+h1{font-size:clamp(28px,4vw,42px);margin:30px 0 14px}
+h2{margin-top:32px}
+button,a{font:inherit;color:#215fb9;font-weight:600}
+button{background:#215fb9;color:white;padding:10px 16px;border:none;border-radius:12px;cursor:pointer}
+.metrics>div{flex:1;background:white;border:1px solid #d9e0ea;border-radius:16px;padding:15px 22px}
+b{display:block;font-size:32px}
+.ok{color:#116648}.fallo,.error{color:#ae3145}
+pre{background:#111e38;color:white;padding:21px;border-radius:15px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+table{border-collapse:collapse;width:100%;background:white;font-size:clamp(11px,2vw,16px)}
+td,th{text-align:left;padding:10px 1vw;border-bottom:1px solid #d9e0ea}
+tbody tr:last-child{background:#ffedf0}
+summary{cursor:pointer;color:#215fb9}
+img{width:100%;max-height:720px;display:block;background:white;border-radius:18px}
+[contenteditable]{background:white;white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;border:1px solid #ccd9ed;border-radius:10px}
+[contenteditable]:empty:before{content:attr(data-hint);color:#637089}
+#analisis{min-height:150px}
+@media print{
+ @page{size:A4;margin:15mm}
+ body{font-size:11pt;background:white;padding:0}
+ nav,details,button,.ayuda,a[download]{display:none}
+ pre{color:#111e38;background:#eef3fa;font-size:10pt}
+ h1{font-size:20pt}h2{font-size:15pt}
+ td,th{font-size:10pt}
+ article{break-before:page}
+ img{max-height:215mm}
+ table,.metrics,pre{break-inside:avoid}
+ [contenteditable]{min-height:0!important;border:none;padding:0}
+}
+</style>
+<nav><span><a href="$modulo.tla" download>$modulo.tla</a> &nbsp; <a href="$config.cfg" download>$config.cfg</a> &nbsp; <a href="tlc.txt">Registro de TLC</a></span>
+<button onclick="window.print()">Imprimir o guardar en PDF</button></nav>
+<h1>$nombre</h1>
+<div contenteditable="plaintext-only" data-hint="Escribe los nombres del equipo"></div>
+<h2 class="$resultado">$titulo</h2>
+<div class="metrics">$metricas</div>
+<pre>$resumen</pre>
+<details><summary>Ver la salida completa de TLC</summary><pre>$salida</pre></details>
+$tabla
+<h2>Análisis del equipo</h2>
+<p>$pregunta</p>
+<div id="analisis" contenteditable="plaintext-only" data-hint="Escribe aquí tus conclusiones y las cifras que las sustentan"></div>
+<p class="ayuda">Usa «Imprimir o guardar en PDF» antes de cerrar. Las respuestas se conservan en el PDF.</p>
+$grafico
+</html>

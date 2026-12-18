@@ -1,0 +1,7 @@
+services:
+  taller:
+    build: ./taller
+    network_mode: none
+    volumes:
+      - ./taller/modelos:/taller/modelos:ro
+      - ./taller/evidencias:/taller/evidencias
